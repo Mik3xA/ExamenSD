@@ -4,8 +4,11 @@ import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-gifs-side-menu-option',
-  imports: [CommonModule,RouterModule],
   standalone: true,
+  imports: [
+    CommonModule,
+    RouterModule
+  ],
   templateUrl: './gifs-side-menu-option.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

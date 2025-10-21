@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-
   {
     path: 'dashboard',
     loadComponent: () =>
@@ -17,7 +16,15 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./gifs/pages/trending-page/trending-page.component'),
       },
+      {
+        path: '', 
+        redirectTo: 'search', 
+        pathMatch: 'full',
+      },
     ],
   },
-  { path: '**', redirectTo: 'dashboard' },
+  {
+    path: '**',
+    redirectTo: 'dashboard'
+  },
 ];
