@@ -7,12 +7,12 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="bg-white rounded-lg shadow-md overflow-hidden transition-transform duration-300 hover:scale-105">
+    <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-xl transition-shadow duration-300">
       @if (gif) {
         <img
-          [src]="gif.images.downsized_medium.url"
+          [src]="gif.images.original.url"
           [alt]="gif.title || 'GIF'"
-          class="w-full h-48 object-cover"
+          class="w-full h-auto object-cover"
           loading="lazy"
         >
         <div class="p-2">

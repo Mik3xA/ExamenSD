@@ -1,12 +1,15 @@
-import { ChangeDetectionStrategy } from '@angular/core';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { environment } from '../../../../../environment/environment';
 
 @Component({
   selector: 'app-gifs-side-menu-header',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './gifs-side-menu-header.component.html',
-   changeDetection: ChangeDetectionStrategy.OnPush,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GifsSideMenuHeaderComponent {
-
+  public appVersion = environment.appVersion;
+  public isProd = environment.production;
 }

@@ -16,9 +16,11 @@ import { CommonModule } from '@angular/common';
       }
 
       @if (!gifsService.isLoading() && gifs().length > 0) {
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="masonry-grid px-4">
           @for (gif of gifs(); track gif.id) {
-            <gifs-card [gif]="gif" />
+            <div class="break-inside-avoid mb-4">
+              <gifs-card [gif]="gif" />
+            </div>
           }
         </div>
       }

@@ -1,13 +1,14 @@
 import { Injectable, inject, signal, effect, computed } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Gif, GiphyResponse } from '../interfaces/giphy.interfaces';
+import { environment } from '../../../environment/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GifsService {
   private http = inject(HttpClient);
-  private apiKey = 'Ivn6DNh78bcjeEHzPsCyVtcu9FhzXb8p';
+  private apiKey = environment.apiKey;
   private serviceUrl = 'https://api.giphy.com/v1/gifs';
 
   private _tagsHistory = signal<string[]>(this.loadHistory());
